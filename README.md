@@ -1,6 +1,6 @@
 # Centro Cultural El Andén
 
-**Estudiante:** Completar nombre y apellido
+**Estudiante:** Ludmila Cellotto Manni
 
 Sistema de inscripciones a talleres para el trabajo final de Producción Web. Desde la web podés consultar los talleres, anotarte y administrar los cupos. La API permite trabajar con los mismos datos por HTTP.
 
