@@ -56,10 +56,10 @@ class TalleresTest extends TestCase
 
     public function test_el_alta_invalida_por_api_responde_422(): void
     {
-        $datos = Taller::factory()->raw(['cupo' => 31]);
+        $datos = Taller::factory()->raw(['cupo' => 31, 'categoria' => 'Fotografía']);
 
         $this->postJson(route('api.talleres.store'), $datos)->assertUnprocessable()
-            ->assertJsonValidationErrors('cupo');
+            ->assertJsonValidationErrors(['cupo', 'categoria']);
 
         $this->assertDatabaseCount('talleres', 0);
     }

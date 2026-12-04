@@ -11,7 +11,7 @@ class DocenteFactory extends Factory
         return [
             'nombre' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'especialidad' => fake()->randomElement(['Cerámica', 'Fotografía', 'Guitarra', 'Teatro', 'Ilustración']),
+            'especialidad' => fake()->randomElement(['Guitarra', 'Canto', 'Percusión', 'Piano', 'Ensamble']),
         ];
     }
 }

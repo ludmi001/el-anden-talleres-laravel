@@ -12,6 +12,7 @@ return [
     'exists' => 'Seleccioná un docente de la lista.',
     'in' => 'Seleccioná un día de la lista.',
     'date_format' => 'Revisá el formato de :attribute (:format).',
+    'custom' => ['categoria' => ['in' => 'Seleccioná una categoría musical de la lista.']],
     'attributes' => [
         'nombre_alumno' => 'nombre y apellido',
         'docente_id' => 'docente',

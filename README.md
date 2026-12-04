@@ -2,7 +2,7 @@
 
 **Estudiante:** Ludmila Cellotto Manni
 
-Sistema de inscripciones a talleres para el trabajo final de Producción Web. Desde la web podés consultar los talleres, anotarte y administrar los cupos. La API permite trabajar con los mismos datos por HTTP.
+Sistema de inscripciones a talleres de música para el trabajo final de Producción Web. Desde la web podés consultar los talleres, anotarte y administrar los cupos. La API permite trabajar con los mismos datos por HTTP.
 
 [Especificación de requisitos](docs/SRS.md) · [Diagrama editable](docs/der.dbml) · [Colección de Postman](docs/api/El-Anden.postman_collection.json) · [Capturas](#capturas)
 
@@ -21,7 +21,7 @@ php artisan serve
 
 En Bash, usá `cp .env.example .env` y `touch database/database.sqlite` para crear los archivos. Abrí [el sitio local](http://127.0.0.1:8000).
 
-Los seeders cargan 5 docentes, 15 talleres y 60 inscripciones. Cerámica de mano (ID 1) queda completo y Fotografía urbana (ID 2) queda sin inscriptos. `migrate:fresh --seed` vuelve a crear todas las tablas y repone los datos de demostración.
+Los seeders cargan 5 docentes, 15 talleres y 60 inscripciones. Guitarra inicial (ID 1) queda completo y Canto popular (ID 2) queda sin inscriptos. `migrate:fresh --seed` vuelve a crear todas las tablas y repone los datos de demostración.
 
 ## Tests
 
@@ -70,9 +70,9 @@ La solicitud se envía sin cuerpo. Ejemplo de respuesta 200:
 {
   "id": 1,
   "docente_id": 1,
-  "nombre": "Cerámica de mano",
-  "descripcion": "Modelá tus primeras piezas con técnicas de pellizco, rollo y plancha.",
-  "categoria": "Artes visuales",
+  "nombre": "Guitarra inicial",
+  "descripcion": "Aprendé tus primeros acordes y tocá canciones en grupo.",
+  "categoria": "Cuerdas",
   "dia_semana": "Viernes",
   "hora_inicio": "18:00",
   "duracion_minutos": 90,
@@ -86,7 +86,7 @@ La solicitud se envía sin cuerpo. Ejemplo de respuesta 200:
     "id": 1,
     "nombre": "Valeria Luna",
     "email": "valeria.luna@example.com",
-    "especialidad": "Cerámica",
+    "especialidad": "Guitarra",
     "created_at": "2026-12-04T15:00:00.000000Z",
     "updated_at": "2026-12-04T15:00:00.000000Z"
   },
@@ -101,9 +101,9 @@ Cuerpo de la solicitud:
 ```json
 {
   "docente_id": 1,
-  "nombre": "Serigrafía inicial",
-  "descripcion": "Estampá tus primeros diseños sobre papel.",
-  "categoria": "Artes visuales",
+  "nombre": "Guitarra rítmica",
+  "descripcion": "Practicá rasgueos y acompañamientos para tocar en grupo.",
+  "categoria": "Cuerdas",
   "dia_semana": "Viernes",
   "hora_inicio": "18:00",
   "duracion_minutos": 90,
@@ -119,9 +119,9 @@ Ejemplo de respuesta 201:
 {
   "id": 16,
   "docente_id": 1,
-  "nombre": "Serigrafía inicial",
-  "descripcion": "Estampá tus primeros diseños sobre papel.",
-  "categoria": "Artes visuales",
+  "nombre": "Guitarra rítmica",
+  "descripcion": "Practicá rasgueos y acompañamientos para tocar en grupo.",
+  "categoria": "Cuerdas",
   "dia_semana": "Viernes",
   "hora_inicio": "18:00",
   "duracion_minutos": 90,
@@ -135,7 +135,7 @@ Ejemplo de respuesta 201:
     "id": 1,
     "nombre": "Valeria Luna",
     "email": "valeria.luna@example.com",
-    "especialidad": "Cerámica",
+    "especialidad": "Guitarra",
     "created_at": "2026-12-04T15:00:00.000000Z",
     "updated_at": "2026-12-04T15:00:00.000000Z"
   },
@@ -183,13 +183,13 @@ Presentación del centro cultural.
 
 ### Filtro por categoría
 
-Listado con el filtro Música aplicado.
+Listado con el filtro Cuerdas aplicado.
 
 ![Filtro por categoría](docs/capturas/02-talleres-filtro.png)
 
 ### Detalle del taller
 
-Datos de Fotografía urbana y formulario de inscripción.
+Datos de Canto popular y formulario de inscripción.
 
 ![Detalle del taller](docs/capturas/03-detalle-taller.png)
 
@@ -201,7 +201,7 @@ Campos con errores después de enviar el formulario.
 
 ### Taller completo
 
-Mensaje al intentar inscribirse en Cerámica de mano.
+Mensaje al intentar inscribirse en Guitarra inicial.
 
 ![Taller completo](docs/capturas/05-taller-completo.png)
 

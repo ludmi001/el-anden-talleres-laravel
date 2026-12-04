@@ -11,7 +11,7 @@
     <div class="campos">
         @foreach ([
             'nombre' => ['Nombre', 'text', $taller->nombre],
-            'categoria' => ['Categoría', 'text', $taller->categoria],
+            'categoria' => ['Categoría', 'select', $taller->categoria],
             'descripcion' => ['Descripción (opcional)', 'textarea', $taller->descripcion],
             'docente_id' => ['Docente', 'select', $taller->docente_id],
             'dia_semana' => ['Día de la semana', 'select', $taller->dia_semana],
@@ -34,8 +34,8 @@
                                 <option value="{{ $docente->id }}" @selected((string) $valor === (string) $docente->id)>{{ $docente->nombre }} · {{ $docente->especialidad }}</option>
                             @endforeach
                         @else
-                            @foreach ($dias as $dia)
-                                <option value="{{ $dia }}" @selected($valor === $dia)>{{ $dia }}</option>
+                            @foreach (($campo === 'categoria' ? $categorias : $dias) as $opcion)
+                                <option value="{{ $opcion }}" @selected($valor === $opcion)>{{ $opcion }}</option>
                             @endforeach
                         @endif
                     </select>

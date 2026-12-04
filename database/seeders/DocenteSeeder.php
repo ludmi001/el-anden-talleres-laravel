@@ -9,7 +9,7 @@ class DocenteSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Cerámica', 'Fotografía', 'Guitarra', 'Teatro', 'Ilustración'] as $especialidad) {
+        foreach (['Guitarra', 'Canto', 'Percusión', 'Piano', 'Ensamble'] as $especialidad) {
             Docente::factory()->create(compact('especialidad'));
         }
     }

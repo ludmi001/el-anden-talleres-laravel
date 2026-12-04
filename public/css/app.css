@@ -30,9 +30,9 @@ p { line-height: 1.6; }
 .presentacion > p:not(.etiqueta) { max-width: 330px; font-size: 1.24rem; }
 .afiche { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; background: #432979; padding: 24px; gap: 12px; }
 .figura { min-height: 100px; }
-.arco { background: #f8aa91; border-radius: 100% 100% 0 0; }
+.trastes { background: repeating-linear-gradient(0deg, #432979 0 2px, transparent 2px 14px), repeating-linear-gradient(90deg, #f8aa91 0 25px, #432979 25px 28px); border-radius: 14px 14px 0 0; }
 .disco { background: radial-gradient(circle, #432979 0 14%, #e7e7a3 15% 32%, #432979 33% 39%, #e7e7a3 40%); border-radius: 100%; }
-.bloque { background: #c6a4f1; border-radius: 0 100% 100% 0; }
+.bloque { background: linear-gradient(90deg, #432979 12%, transparent 12%) 17px 0 / 35px 60% repeat-x, repeating-linear-gradient(90deg, #c6a4f1 0 32px, #432979 32px 35px); border-radius: 0 0 12px 12px; }
 .grilla { background: repeating-linear-gradient(135deg, #fbad91 0 13px, transparent 13px 26px); }
 .intro { padding: 30px 0 0; display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: baseline; }
 .intro p { margin: 0; }

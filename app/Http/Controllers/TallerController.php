@@ -53,7 +53,8 @@ class TallerController extends Controller
     {
         $docentes = Docente::orderBy('nombre')->get();
         $dias = TallerRequest::DIAS;
+        $categorias = Taller::CATEGORIAS;
 
-        return view('talleres.formulario', compact('taller', 'docentes', 'dias'));
+        return view('talleres.formulario', compact('taller', 'docentes', 'dias', 'categorias'));
     }
 }

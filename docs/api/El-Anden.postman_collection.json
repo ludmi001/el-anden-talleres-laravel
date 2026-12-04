@@ -121,7 +121,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Serigrafía inicial\",\n  \"descripcion\": \"Estampá tus primeros diseños sobre papel.\",\n  \"categoria\": \"Artes visuales\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"18:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 12,\n  \"precio\": 15000,\n  \"fecha_inicio\": \"2027-04-16\"\n}",
+          "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Guitarra rítmica\",\n  \"descripcion\": \"Practicá rasgueos y acompañamientos para tocar en grupo.\",\n  \"categoria\": \"Cuerdas\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"18:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 12,\n  \"precio\": 15000,\n  \"fecha_inicio\": \"2027-04-16\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -171,7 +171,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Serigrafía inicial\",\n  \"descripcion\": \"Estampá tus primeros diseños sobre papel.\",\n  \"categoria\": \"Artes visuales\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"18:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 14,\n  \"precio\": 15000,\n  \"fecha_inicio\": \"2027-04-16\"\n}",
+          "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Guitarra rítmica\",\n  \"descripcion\": \"Practicá rasgueos y acompañamientos para tocar en grupo.\",\n  \"categoria\": \"Cuerdas\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"18:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 14,\n  \"precio\": 15000,\n  \"fecha_inicio\": \"2027-04-16\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -373,7 +373,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Serigrafía inicial\",\n  \"descripcion\": \"Estampá tus primeros diseños sobre papel.\",\n  \"categoria\": \"Artes visuales\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"18:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 7,\n  \"precio\": 15000,\n  \"fecha_inicio\": \"2027-04-16\"\n}",
+          "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Guitarra rítmica\",\n  \"descripcion\": \"Practicá rasgueos y acompañamientos para tocar en grupo.\",\n  \"categoria\": \"Cuerdas\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"18:00\",\n  \"duracion_minutos\": 90,\n  \"cupo\": 7,\n  \"precio\": 15000,\n  \"fecha_inicio\": \"2027-04-16\"\n}",
           "options": {
             "raw": {
               "language": "json"

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Taller;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -15,7 +16,7 @@ class TallerRequest extends FormRequest
             'docente_id' => ['required', 'integer', 'exists:docentes,id'],
             'nombre' => ['required', 'string', 'max:255'],
             'descripcion' => ['nullable', 'string', 'max:5000'],
-            'categoria' => ['required', 'string', 'max:255'],
+            'categoria' => ['required', Rule::in(Taller::CATEGORIAS)],
             'dia_semana' => ['required', Rule::in(self::DIAS)],
             'hora_inicio' => ['required', 'date_format:H:i'],
             'duracion_minutos' => ['required', 'integer', 'between:30,240'],

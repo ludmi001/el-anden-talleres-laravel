@@ -11,6 +11,8 @@ class Taller extends Model
 {
     use HasFactory;
 
+    public const CATEGORIAS = ['Cuerdas', 'Voz', 'Percusión', 'Teclas', 'Ensamble'];
+
     protected $table = 'talleres';
 
     protected $fillable = ['docente_id', 'nombre', 'descripcion', 'categoria', 'dia_semana', 'hora_inicio', 'duracion_minutos', 'cupo', 'precio', 'fecha_inicio'];

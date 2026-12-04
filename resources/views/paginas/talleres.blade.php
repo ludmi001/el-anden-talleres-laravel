@@ -3,7 +3,7 @@
 @section('contenido')
 <header class="encabezado">
     <h1>Talleres</h1>
-    <p>Encontrá una actividad y consultá los horarios y los cupos.</p>
+    <p>Encontrá tu próximo taller de música y consultá los horarios y los cupos.</p>
 </header>
 <form class="filtro" method="get" action="{{ route('publico.talleres') }}">
     <label for="categoria">Categoría</label>

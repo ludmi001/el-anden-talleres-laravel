@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Docente;
+use App\Models\Taller;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TallerFactory extends Factory
@@ -15,9 +16,9 @@ class TallerFactory extends Factory
 
         return [
             'docente_id' => Docente::factory(),
-            'nombre' => 'Taller de '.fake()->randomElement(['cerámica', 'fotografía', 'guitarra', 'teatro', 'ilustración']),
-            'descripcion' => 'Un espacio para aprender técnicas y desarrollar un proyecto propio.',
-            'categoria' => fake()->randomElement(['Artes visuales', 'Música', 'Artes escénicas']),
+            'nombre' => 'Taller de '.fake()->randomElement(['canto', 'guitarra', 'percusión', 'piano', 'ensamble']),
+            'descripcion' => 'Practicá técnica y prepará un repertorio para tocar en grupo.',
+            'categoria' => fake()->randomElement(Taller::CATEGORIAS),
             'dia_semana' => $dia,
             'hora_inicio' => fake()->randomElement(['16:00', '17:00', '18:00', '19:00']),
             'duracion_minutos' => fake()->randomElement([60, 90, 120]),
