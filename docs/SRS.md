@@ -23,7 +23,7 @@ La web Blade y la API comparten la misma base de datos y las mismas reglas. Un d
 | Administración del centro | Gestiona la oferta y el listado de inscriptos. |
 | Cliente de la API | Consulta talleres, ejecuta el ABM y genera inscripciones por HTTP. |
 
-**Restricciones.** Laravel 12, PHP 8.2 o superior y SQLite en el entorno local. La gestión y la API son públicas. Los docentes se cargan con un seeder.
+**Restricciones.** Laravel 12, PHP 8.4.1 o superior y SQLite en el entorno local. La gestión y la API son públicas. Los docentes se cargan con un seeder.
 
 **Supuestos.** El cupo se aplica a todo el taller y el email identifica a la persona dentro de ese taller. Los datos iniciales y los datos de contacto del centro son ficticios.
 
@@ -61,7 +61,7 @@ La web Blade y la API comparten la misma base de datos y las mismas reglas. Un d
 | RNF-01 | El servidor valida los datos antes de guardarlos. La web conserva los campos ingresados y muestra los errores. |
 | RNF-02 | La API devuelve JSON y usa los códigos 200, 201, 204, 404, 409 y 422 según la operación. El 204 se devuelve sin contenido. |
 | RNF-03 | Los listados cargan los docentes y los conteos de forma anticipada para evitar consultas N+1. |
-| RNF-04 | El proyecto funciona con Laravel 12, PHP 8.2 o superior y SQLite. |
+| RNF-04 | El proyecto funciona con Laravel 12, PHP 8.4.1 o superior y SQLite. |
 | RNF-05 | Los tests usan SQLite en memoria para aislar los datos del entorno de desarrollo. |
 
 ## 6. Interfaz de la API

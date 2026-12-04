@@ -8,7 +8,7 @@ Sistema de inscripciones a talleres para el trabajo final de Producción Web. De
 
 ## Instalación
 
-Necesitás PHP 8.2 o superior con PDO SQLite y Composer 2. Desde la raíz del proyecto, en PowerShell:
+Necesitás PHP 8.4.1 o superior con PDO SQLite y Composer 2. Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
 composer install
