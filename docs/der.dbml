@@ -1,0 +1,41 @@
+Table docentes {
+  id "bigint unsigned" [pk, increment]
+  nombre varchar(255) [not null]
+  email varchar(255) [not null, unique]
+  especialidad varchar(255) [not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table talleres {
+  id "bigint unsigned" [pk, increment]
+  docente_id "bigint unsigned" [not null]
+  nombre varchar(255) [not null]
+  descripcion text [null]
+  categoria varchar(255) [not null]
+  dia_semana varchar(255) [not null]
+  hora_inicio time [not null]
+  duracion_minutos "smallint unsigned" [not null]
+  cupo "tinyint unsigned" [not null]
+  precio decimal(10,2) [not null]
+  fecha_inicio date [not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table inscripciones {
+  id "bigint unsigned" [pk, increment]
+  taller_id "bigint unsigned" [not null]
+  nombre_alumno varchar(255) [not null]
+  email varchar(255) [not null]
+  telefono varchar(255) [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (taller_id, email) [unique]
+  }
+}
+
+Ref: docentes.id < talleres.docente_id [delete: restrict]
+Ref: talleres.id < inscripciones.taller_id [delete: restrict]
