@@ -1,9 +1,11 @@
 @extends('layouts.app')
 @section('titulo', $taller->exists ? 'Editar taller' : 'Nuevo taller')
+@section('navegacion')
+<a class="boton-volver" href="{{ route('talleres.index') }}"><span aria-hidden="true">←</span> Volver a gestión</a>
+@endsection
 @section('contenido')
-<a class="volver" href="{{ route('talleres.index') }}">← Volver a gestión</a>
 <header class="encabezado"><h1>{{ $taller->exists ? 'Editar taller' : 'Nuevo taller' }}</h1></header>
-<form class="tarjeta editor" method="post" action="{{ $taller->exists ? route('talleres.update', $taller) : route('talleres.store') }}" novalidate>
+<form class="tarjeta editor gestion-editor" method="post" action="{{ $taller->exists ? route('talleres.update', $taller) : route('talleres.store') }}" enctype="multipart/form-data" novalidate>
     @csrf
     @if ($taller->exists)
         @method('PUT')
@@ -48,6 +50,18 @@
             </div>
         @endforeach
     </div>
-    <button class="boton" type="submit">Guardar taller</button>
+    <div class="campo taller-subida">
+        <label for="foto">{{ $taller->foto_path ? 'Reemplazar foto' : 'Foto del taller' }} (opcional)</label>
+        <p id="foto-ayuda">JPG, PNG o WebP de hasta 2 MB.</p>
+        <img data-vista-foto class="gestion-vista-foto" alt="Vista previa de la foto del taller" @if ($taller->fotoUrl()) src="{{ $taller->fotoUrl() }}" @else hidden @endif>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" data-foto-taller aria-describedby="foto-ayuda @error('foto') foto-error @enderror" @error('foto') aria-invalid="true" @enderror>
+        @error('foto')
+            <span id="foto-error" class="campo-error">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="gestion-editor-pie">
+        <button class="boton" type="submit">Guardar taller</button>
+        <a class="gestion-accion" href="{{ route('talleres.index') }}">Cancelar</a>
+    </div>
 </form>
 @endsection

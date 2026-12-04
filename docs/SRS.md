@@ -1,4 +1,4 @@
-# Especificación de requisitos · Centro Cultural El Andén
+# Especificación de requisitos · Centro Cultural El Telón Rojo
 
 ## 1. Introducción
 
@@ -25,25 +25,26 @@ La web Blade y la API comparten la misma base de datos y las mismas reglas. Un d
 
 **Restricciones.** Laravel 12, PHP 8.4.1 o superior y SQLite en el entorno local. La gestión y la API son públicas. Los docentes se cargan con un seeder.
 
-**Supuestos.** El cupo se aplica a todo el taller y el email identifica a la persona dentro de ese taller. Los datos iniciales y los datos de contacto del centro son ficticios.
+**Supuestos.** El cupo se aplica a todo el taller y el email identifica a la persona dentro de ese taller. Los datos iniciales son de demostración. La referencia del mapa de Contacto es el Teatro Colón.
 
 ## 3. Requisitos funcionales
 
 | Código | Descripción | Entradas | Resultado esperado | Criterio de aceptación |
 | --- | --- | --- | --- | --- |
 | RF-01 | Consultar el inicio y la ubicación. | Enlace de navegación. | Presentación del centro o datos de contacto. | Desde Inicio se puede abrir Contacto y ver dirección, horarios y teléfono. |
-| RF-02 | Listar y filtrar los talleres públicos. | Categoría opcional. | Se muestran los talleres de la categoría elegida con docente, día, hora, precio y cupos. | Con el filtro Cuerdas, todos los talleres visibles pertenecen a Cuerdas. |
+| RF-02 | Listar y filtrar los talleres públicos. | Categoría y nombre, ambos opcionales. | Se muestran los talleres que coinciden con los filtros, con docente, día, hora, precio y cupos. | Elegir Cuerdas aplica el filtro automáticamente. Buscar “guitarra” con esa categoría devuelve los talleres de cuerdas cuyo título contiene esa palabra. |
 | RF-03 | Consultar el detalle. | ID del taller. | Se muestran los datos del taller y el formulario de inscripción. | El detalle de Guitarra inicial muestra cero cupos con los datos iniciales. |
 | RF-04 | Crear un taller desde gestión. | Nombre, descripción opcional, categoría, docente, día, hora, duración, cupo, precio y fecha de inicio. | El taller se guarda y aparece en gestión con cero inscripciones. | Un alta válida vuelve al listado con confirmación y el taller aparece en la tabla. |
 | RF-05 | Listar los talleres en gestión. | Acceso a Gestión. | Se muestra cada taller con su cantidad de inscriptos sobre el cupo. | Con los datos iniciales, Guitarra inicial aparece con 8/8. |
 | RF-06 | Editar un taller. | ID y datos actualizados. | Los cambios válidos se guardan. | Intentar bajar a 7 el cupo de un taller con 8 inscriptos muestra un error y conserva el cupo anterior. |
-| RF-07 | Eliminar un taller. | ID del taller. | Se elimina el taller vacío o se muestra un error. | Canto popular puede eliminarse recién sembrada. Guitarra inicial devuelve un error y sigue en el listado. |
+| RF-07 | Eliminar un taller. | ID del taller. | Se elimina el taller vacío o se muestra un error. | Canto popular se puede eliminar con la base recién sembrada. Guitarra inicial devuelve un error y sigue en el listado. |
 | RF-08 | Inscribir a una persona. | Taller, nombre, email y teléfono opcional. | Se guarda la inscripción y se actualizan los cupos. | Inscribirse en un taller vacío reduce en uno los cupos. Repetir el email en ese taller muestra un error. |
 | RF-09 | Consultar a los inscriptos. | ID del taller. | Se muestran los inscriptos del taller, de la fecha más reciente a la más antigua. | Las filas solo corresponden al taller elegido y sus fechas están en orden descendente. |
 | RF-10 | Cancelar una inscripción. | ID de la inscripción. | Se elimina la inscripción y se libera un cupo. | Al cancelar una inscripción de Guitarra inicial, el taller pasa de 8/8 a 7/8. |
 | RF-11 | Consultar talleres por API. | GET de listado o detalle con ID. | JSON con docente y cupos disponibles. | El listado responde 200 y el detalle con un ID inexistente responde 404. |
 | RF-12 | Administrar talleres por API. | POST, PUT o DELETE con ID y datos según corresponda. | El cambio se aplica o se devuelve un error en JSON. | El alta válida responde 201, un cupo inválido responde 422 y borrar un taller con inscripciones responde 409. |
 | RF-13 | Inscribir por API. | POST con ID del taller y datos de la persona. | Se devuelve la inscripción creada o el error. | El alta válida responde 201. Un taller completo o un email repetido en el mismo taller responde 422. |
+| RF-14 | Adjuntar o reemplazar la foto de un taller desde Gestión. | Archivo JPG, PNG o WebP de hasta 2 MB, opcional. | Se puede ver la foto antes de guardar y luego se muestra en la cartelera y en el detalle. | Si se edita sin elegir otro archivo, se conserva la foto anterior. Un archivo inválido muestra un error. |
 
 ## 4. Reglas de negocio
 
@@ -66,4 +67,4 @@ La web Blade y la API comparten la misma base de datos y las mismas reglas. Un d
 
 ## 6. Interfaz de la API
 
-Los métodos, códigos y ejemplos están en el [README](../README.md#api). La [colección de Postman](api/El-Anden.postman_collection.json) cubre las operaciones y las cuatro reglas de negocio.
+Los métodos, códigos y ejemplos están en el [README](../README.md#api). La [colección de Postman](api/El-Telon-Rojo.postman_collection.json) cubre las operaciones y las cuatro reglas de negocio.

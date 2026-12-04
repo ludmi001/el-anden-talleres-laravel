@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
 Route::get('/contacto', [PaginaController::class, 'contacto'])->name('contacto');
 Route::get('/talleres', [PaginaController::class, 'talleres'])->name('publico.talleres');
+Route::get('/talleres/{taller}/foto', [PaginaController::class, 'foto'])->name('publico.foto');
 Route::get('/talleres/{taller}', [PaginaController::class, 'detalle'])->name('publico.detalle');
 Route::post('/talleres/{taller}/inscripciones', [InscripcionController::class, 'store'])->name('inscripciones.store');
 Route::prefix('gestion')->group(function (): void {

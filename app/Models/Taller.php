@@ -15,9 +15,16 @@ class Taller extends Model
 
     protected $table = 'talleres';
 
-    protected $fillable = ['docente_id', 'nombre', 'descripcion', 'categoria', 'dia_semana', 'hora_inicio', 'duracion_minutos', 'cupo', 'precio', 'fecha_inicio'];
+    protected $fillable = ['docente_id', 'nombre', 'descripcion', 'categoria', 'dia_semana', 'hora_inicio', 'duracion_minutos', 'cupo', 'precio', 'fecha_inicio', 'foto_path'];
+
+    protected $hidden = ['foto_path'];
 
     protected $casts = ['fecha_inicio' => 'date:Y-m-d', 'precio' => 'decimal:2', 'cupo' => 'integer', 'duracion_minutos' => 'integer'];
+
+    public function fotoUrl(): ?string
+    {
+        return $this->foto_path ? route('publico.foto', $this) : null;
+    }
 
     public function docente(): BelongsTo
     {

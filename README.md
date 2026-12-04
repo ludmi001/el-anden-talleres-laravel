@@ -1,10 +1,10 @@
-# Centro Cultural El Andén
+# Centro Cultural El Telón Rojo
 
 **Estudiante:** Ludmila Cellotto Manni
 
-Sistema de inscripciones a talleres de música para el trabajo final de Producción Web. Desde la web podés consultar los talleres, anotarte y administrar los cupos. La API permite trabajar con los mismos datos por HTTP.
+Sistema de inscripciones a talleres de música para el trabajo final de Producción Web. Desde la web podés consultar los talleres, anotarte y administrar los cupos. Podés filtrar la cartelera por categoría y buscar por nombre. La API permite trabajar con los datos de talleres e inscripciones por HTTP.
 
-[Especificación de requisitos](docs/SRS.md) · [Diagrama editable](docs/der.dbml) · [Colección de Postman](docs/api/El-Anden.postman_collection.json) · [Capturas](#capturas)
+[Especificación de requisitos](docs/SRS.md) · [Diagrama editable](docs/der.dbml) · [Colección de Postman](docs/api/El-Telon-Rojo.postman_collection.json) · [Capturas](#capturas)
 
 ## Instalación
 
@@ -23,13 +23,15 @@ En Bash, usá `cp .env.example .env` y `touch database/database.sqlite` para cre
 
 Los seeders cargan 5 docentes, 15 talleres y 60 inscripciones. Guitarra inicial (ID 1) queda completo y Canto popular (ID 2) queda sin inscriptos. `migrate:fresh --seed` vuelve a crear todas las tablas y repone los datos de demostración.
 
+Desde **Gestión** podés cargar o reemplazar la foto de un taller al crearlo o editarlo. Se aceptan JPG, PNG o WebP de hasta 2 MB. Los archivos se guardan en el disco local de Laravel.
+
 ## Tests
 
 ```sh
 php artisan test
 ```
 
-Los seis tests de feature usan SQLite en memoria. Para probar la API, importá [la colección](docs/api/El-Anden.postman_collection.json) en Postman y ejecutala completa, en el orden original, sobre una base recién sembrada. Revisá que `baseUrl` coincida con la dirección del servidor. También se puede ejecutar con `newman run docs/api/El-Anden.postman_collection.json`.
+Los seis tests de feature usan SQLite en memoria. Para probar la API, importá [la colección](docs/api/El-Telon-Rojo.postman_collection.json) en Postman y ejecutala completa, en el orden original, sobre una base recién sembrada. Revisá que `baseUrl` coincida con la dirección del servidor. También se puede ejecutar con `newman run docs/api/El-Telon-Rojo.postman_collection.json`.
 
 ## Rutas web
 
@@ -39,6 +41,7 @@ Los seis tests de feature usan SQLite en memoria. Para probar la API, importá [
 | GET | `/contacto` | `PaginaController@contacto` |
 | GET | `/talleres` | `PaginaController@talleres` |
 | GET | `/talleres/{taller}` | `PaginaController@detalle` |
+| GET | `/talleres/{taller}/foto` | `PaginaController@foto` |
 | POST | `/talleres/{taller}/inscripciones` | `InscripcionController@store` |
 | GET | `/gestion/talleres` | `TallerController@index` |
 | GET | `/gestion/talleres/create` | `TallerController@create` |
@@ -177,7 +180,7 @@ Ejemplo de respuesta 201:
 
 ### Inicio
 
-Presentación del centro cultural.
+Portada de El Telón Rojo con el carrusel y el acceso a la cartelera.
 
 ![Inicio](docs/capturas/01-inicio.png)
 
@@ -213,7 +216,7 @@ Listado con la cantidad de inscriptos sobre el cupo.
 
 ### Edición del taller
 
-Formulario para cambiar los datos del taller.
+Formulario para cambiar los datos del taller o cargar una foto.
 
 ![Edición del taller](docs/capturas/07-edicion-taller.png)
 
@@ -237,11 +240,13 @@ Respuesta 201 del alta con la colección de Postman ejecutada en Newman.
 
 ### Validación por API
 
-Respuesta 422 con los errores de un alta inválida.
+Respuesta 422 con los errores de un alta inválida al ejecutar la colección con Newman.
 
 ![Validación por API](docs/capturas/11-api-422.png)
 
-### Tests automatizados
+#Desde **Gestión** podés cargar o reemplazar la foto de un taller al crearlo o editarlo. Se aceptan JPG, PNG o WebP de hasta 2 MB. Los archivos se guardan en el disco local de Laravel.
+
+## Tests automatizados
 
 Salida de php artisan test con los seis tests aprobados.
 

@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @section('titulo', $taller->nombre)
+@section('navegacion')
+<a class="boton-volver" href="{{ route('publico.talleres') }}"><span aria-hidden="true">←</span> Volver a talleres</a>
+@endsection
 @section('contenido')
-<a class="volver" href="{{ route('publico.talleres') }}">← Volver a talleres</a>
 <header class="encabezado">
     <p class="etiqueta">{{ $taller->categoria }}</p>
     <h1>{{ $taller->nombre }}</h1>
@@ -11,6 +13,9 @@
 </header>
 <div class="columnas">
     <section class="tarjeta">
+        @if ($taller->fotoUrl())
+            <img class="detalle-foto" src="{{ $taller->fotoUrl() }}" alt="">
+        @endif
         <h2>Datos del taller</h2>
         <dl class="datos">
             <div><dt>Docente</dt><dd>{{ $taller->docente->nombre }} · {{ $taller->docente->especialidad }}</dd></div>

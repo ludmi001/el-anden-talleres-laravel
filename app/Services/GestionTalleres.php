@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Inscripcion;
 use App\Models\Taller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class GestionTalleres
@@ -17,7 +18,12 @@ class GestionTalleres
                 throw ValidationException::withMessages(['cupo' => 'El cupo no puede ser menor que la cantidad de inscriptos.']);
             }
 
+            $fotoAnterior = $actual->foto_path;
             $actual->update($datos);
+
+            if ($fotoAnterior && $actual->wasChanged('foto_path')) {
+                DB::afterCommit(fn () => Storage::disk('local')->delete($fotoAnterior));
+            }
 
             return $actual;
         }, 5);
@@ -31,7 +37,13 @@ class GestionTalleres
                 return false;
             }
 
-            return $actual->delete();
+            $eliminado = $actual->delete();
+
+            if ($eliminado && $actual->foto_path) {
+                DB::afterCommit(fn () => Storage::disk('local')->delete($actual->foto_path));
+            }
+
+            return $eliminado;
         }, 5);
     }
 

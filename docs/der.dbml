@@ -21,6 +21,7 @@ Table talleres {
   fecha_inicio date [not null]
   created_at timestamp [null]
   updated_at timestamp [null]
+  foto_path varchar(255) [null]
 }
 
 Table inscripciones {

@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TallerConFotoRequest;
 use App\Http\Requests\TallerRequest;
 use App\Models\Docente;
 use App\Models\Taller;
 use App\Services\GestionTalleres;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class TallerController extends Controller
 {
@@ -21,9 +25,9 @@ class TallerController extends Controller
         return $this->formulario(new Taller);
     }
 
-    public function store(TallerRequest $request)
+    public function store(TallerConFotoRequest $request)
     {
-        Taller::create($request->validated());
+        $this->guardarConFoto($request, fn (array $datos) => Taller::create($datos));
 
         return to_route('talleres.index')->with('estado', 'El taller se creó correctamente.');
     }
@@ -33,9 +37,9 @@ class TallerController extends Controller
         return $this->formulario($taller);
     }
 
-    public function update(TallerRequest $request, Taller $taller, GestionTalleres $gestion)
+    public function update(TallerConFotoRequest $request, Taller $taller, GestionTalleres $gestion)
     {
-        $gestion->actualizar($taller, $request->validated());
+        $this->guardarConFoto($request, fn (array $datos) => $gestion->actualizar($taller, $datos));
 
         return to_route('talleres.index')->with('estado', 'Guardamos los cambios del taller.');
     }
@@ -47,6 +51,31 @@ class TallerController extends Controller
         }
 
         return to_route('talleres.index')->with('estado', 'El taller se eliminó correctamente.');
+    }
+
+    private function guardarConFoto(TallerConFotoRequest $request, callable $guardar): void
+    {
+        $datos = $request->safe()->except('foto');
+        $archivo = $request->file('foto');
+
+        if (! $archivo) {
+            $guardar($datos);
+
+            return;
+        }
+
+        $ruta = $archivo->store('fotos-talleres', 'local');
+        if (! $ruta) {
+            throw ValidationException::withMessages(['foto' => 'No se pudo guardar la foto. Volvé a intentarlo.']);
+        }
+
+        try {
+            $guardar([...$datos, 'foto_path' => $ruta]);
+        } catch (Throwable $error) {
+            Storage::disk('local')->delete($ruta);
+
+            throw $error;
+        }
     }
 
     private function formulario(Taller $taller)
